@@ -1,0 +1,54 @@
+{% include 'encabezado.html' %}
+
+<div class="card shadow">
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">GESTIÓN PRODUCTOS</h3>
+        <a href="/agregarProducto" class="btn btn-success">
+            <i class="fa fa-plus"></i> Agregar
+        </a>
+    </div>
+    <div class="card-body">
+        {% if mensaje %}
+        <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ mensaje }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endif %}
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="bg-danger text-white text-center">
+                    <tr>
+                        <th>Código</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Categoria</th>
+                        <th>Foto</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for producto in listaProductos %}
+                    <tr>
+                        <td class="text-center">{{ producto["codigo"] }}</td>
+                        <td>{{ producto["nombre"] }}</td>
+                        <td>${{ "{:,.0f}".format(producto["precio"]) }}</td>
+                        <td>{{ producto["categoria"] }}</td>
+                        <td class="text-center">
+                            <img src="{{ url_for('static', filename='imagenes/' + producto['_id']|string + '.jpg') }}" width="50" height="50" class="img-thumbnail" onerror="this.src='https://via.placeholder.com/50'">
+                        </td>
+                        <td class="text-center" style="font-size:3vh">
+                            <a href="/consultar/{{ producto['_id'] }}" class="me-2">
+                                <i class="fa fa-edit text-warning" title="Editar"></i>
+                            </a>
+                            <i onclick="abrirModalEliminar('{{ producto['_id'] }}')" class="fa fa-trash text-danger" title="Eliminar" style="cursor:pointer;"></i>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% include 'piePagina.html' %}

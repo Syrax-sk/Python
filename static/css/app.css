@@ -1,0 +1,58 @@
+body {
+    background-color: #f8f9fa;
+
+    font-family: Arial, sans-serif;
+
+    color: #333;
+}
+
+
+h1 {
+    font-weight: bold;
+}
+
+
+h2 {
+    font-weight: bold;
+}
+
+
+table {
+    vertical-align: middle;
+}
+
+
+table img {
+    object-fit: cover;
+
+    border-radius: 5px;
+}
+
+
+a {
+    text-decoration: none;
+}
+
+
+.fa-edit,
+.fa-trash {
+    margin: 5px;
+
+    cursor: pointer;
+}
+
+
+form {
+    background-color: white;
+
+    padding: 25px;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+button {
+    cursor: pointer;
+}

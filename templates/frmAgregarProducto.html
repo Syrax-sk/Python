@@ -1,0 +1,57 @@
+{% include 'encabezado.html' %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">AGREGAR PRODUCTO</h4>
+            </div>
+            <div class="card-body">
+                {% if mensaje %}
+                <div class="alert alert-danger" role="alert">
+                    {{ mensaje }}
+                </div>
+                {% endif %}
+
+                <form action="/agregarProducto" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="txtCodigo" class="form-label">Código:</label>
+                        <input type="number" class="form-control" id="txtCodigo" name="txtCodigo" value="{{ producto['codigo'] if producto else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="txtNombre" class="form-label">Nombre:</label>
+                        <input type="text" class="form-control" id="txtNombre" name="txtNombre" value="{{ producto['nombre'] if producto else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="txtPrecio" class="form-label">Precio:</label>
+                        <input type="number" class="form-control" id="txtPrecio" name="txtPrecio" value="{{ producto['precio'] if producto else '' }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="cbCategoria" class="form-label">Categoría:</label>
+                        <select class="form-select" id="cbCategoria" name="cbCategoria" required>
+                            <option value="">Seleccione...</option>
+                            <option value="ELECTRODOMESTICO" {% if producto and producto['categoria'] == 'ELECTRODOMESTICO' %}selected{% endif %}>ELECTRODOMESTICO</option>
+                            <option value="ROPA" {% if producto and producto['categoria'] == 'ROPA' %}selected{% endif %}>ROPA</option>
+                            <option value="TECNOLOGIA" {% if producto and producto['categoria'] == 'TECNOLOGIA' %}selected{% endif %}>TECNOLOGIA</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="fileFoto" class="form-label">Seleccione Foto (jpg):</label>
+                        <input type="file" class="form-control" id="fileFoto" name="fileFoto" accept=".jpg" required>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success">Guardar</button>
+                        <a href="/" class="btn btn-secondary">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% include 'piePagina.html' %}
